@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust Travels — Your Journey Starts Here</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a2e; line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; background: rgba(26,26,46,0.95); padding: 1rem 2rem;
+        display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+  nav .logo { color: #fff; font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; }
+  nav ul li a { color: #fff; font-size: 0.95rem; transition: color 0.3s; }
+  nav ul li a:hover { color: #ff8c42; }
+  .menu-toggle { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+  /* HERO */
+  .hero { height: 100vh; background: linear-gradient(rgba(26,26,46,0.55), rgba(26,26,46,0.55)),
+          url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80') center/cover;
+          display: flex; flex-direction: column; justify-content: center; align-items: center;
+          text-align: center; color: #fff; padding: 0 1rem; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 1rem; }
+  .hero p { font-size: clamp(1rem, 2.5vw, 1.3rem); margin-bottom: 2rem; max-width: 600px; }
+  .btn { background: #ff8c42; color: #fff; padding: 0.9rem 2.2rem; border-radius: 50px;
+         font-weight: bold; display: inline-block; transition: transform 0.2s, background 0.3s; }
+  .btn:hover { background: #ff6b1a; transform: translateY(-3px); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  h2 { font-size: 2.2rem; text-align: center; margin-bottom: 0.5rem; }
+  .subtitle { text-align: center; color: #666; margin-bottom: 3rem; }
+
+  /* DESTINATIONS */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+          transition: transform 0.3s; }
+  .card:hover { transform: translateY(-8px); }
+  .card img { width: 100%; height: 220px; object-fit: cover; }
+  .card-body { padding: 1.5rem; }
+  .card-body h3 { margin-bottom: 0.5rem; }
+  .card-body p { color: #555; font-size: 0.95rem; margin-bottom: 0.8rem; }
+  .price { color: #ff8c42; font-weight: bold; font-size: 1.1rem; }
+
+  /* ABOUT */
+  .about { display: flex; gap: 3rem; align-items: center; flex-wrap: wrap; }
+  .about img { flex: 1 1 300px; border-radius: 12px; max-width: 500px; }
+  .about-text { flex: 1 1 300px; }
+  .about-text p { margin-bottom: 1rem; color: #444; }
+
+  /* CONTACT */
+  .contact { background: #1a1a2e; color: #fff; max-width: 100%; }
+  .contact h2 { color: #fff; }
+  .contact .subtitle { color: #ccc; }
+  form { max-width: 550px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  input, textarea { padding: 0.9rem; border: none; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+  textarea { min-height: 120px; resize: vertical; }
+  button { background: #ff8c42; color: #fff; border: none; padding: 1rem; border-radius: 8px;
+           font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.3s; }
+  button:hover { background: #ff6b1a; }
+
+  /* FOOTER */
+  footer { background: #12121f; color: #aaa; text-align: center; padding: 2rem; font-size: 0.9rem; }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    nav ul { display: none; flex-direction: column; position: absolute; top: 100%; left: 0;
+             width: 100%; background: #1a1a2e; padding: 1rem 2rem; }
+    nav ul.open { display: flex; }
+    .menu-toggle { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Wanderlust Travels</div>
+  <span class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</span>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <h1>Your Journey Starts Here</h1>
+  <p>Discover breathtaking destinations with personalized tours, expert guides, and unforgettable experiences.</p>
+  <a href="#destinations" class="btn">Explore Destinations</a>
+</header>
+
+<section id="destinations">
+  <h2>Popular Destinations</h2>
+  <p class="subtitle">Handpicked trips our travelers love most</p>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" alt="Paris">
+      <div class="card-body">
+        <h3>Paris, France</h3>
+        <p>Romantic streets, world-class cuisine, and iconic landmarks. 5-day guided tour.</p>
+        <div class="price">From $899</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=800&q=80" alt="Venice">
+      <div class="card-body">
+        <h3>Venice, Italy</h3>
+        <p>Canals, gondolas, and timeless architecture. 4-day romantic getaway.</p>
+        <div class="price">From $749</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+      <div class="card-body">
+        <h3>Tokyo, Japan</h3>
+        <p>Neon streets, ancient temples, and incredible food. 7-day adventure.</p>
+        <div class="price">From $1,299</div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=800&q=80" alt="Bali">
+      <div class="card-body">
+        <h3>Bali, Indonesia</h3>
+        <p>Tropical beaches, rice terraces, and spiritual retreats. 6-day escape.</p>
+        <div class="price">From $699</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p class="subtitle">Making travel dreams real since 2015</p>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80" alt="Travel">
+    <div class="about-text">
+      <p>At Wanderlust Travels, we believe every journey should be as unique as the traveler. For over a decade, we've helped thousands of adventurers discover the world with carefully curated tours, local expertise, and 24/7 support.</p>
+      <p>Whether you're chasing sunsets on tropical beaches or exploring ancient cities, our team handles every detail — flights, hotels, activities, and more — so you can focus on making memories.</p>
+      <a href="#contact" class="btn">Plan Your Trip</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get In Touch</h2>
+  <p class="subtitle">Tell us where you want to go — we'll handle the rest</p>
+  <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <input type="text" name="destination" placeholder="Dream Destination">
+    <textarea name="message" placeholder="Tell us about your trip..." required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Wanderlust Travels. All rights reserved.
+</footer>
+
+</body>
+</html>
